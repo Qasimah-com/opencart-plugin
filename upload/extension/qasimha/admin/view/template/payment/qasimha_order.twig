@@ -1,0 +1,115 @@
+<div id="qasimha-order-alert"></div>
+<table class="table table-bordered">
+  <tbody>
+    <tr>
+      <td class="w-25">{{ text_order_id }}</td>
+      <td><code>{{ qasimha_order_id }}</code></td>
+    </tr>
+    <tr>
+      <td>{{ text_reference }}</td>
+      <td>{{ reference }}</td>
+    </tr>
+    <tr>
+      <td>{{ text_environment }}</td>
+      <td>{{ environment }}</td>
+    </tr>
+    <tr>
+      <td>{{ text_qasimha_status }}</td>
+      <td><span id="qasimha-status">{{ status }}</span></td>
+    </tr>
+    <tr>
+      <td>{{ text_fulfilled }}</td>
+      <td id="qasimha-fulfilled">{% if fulfilled %}{{ text_yes }}{% else %}{{ text_no }}{% endif %}</td>
+    </tr>
+  </tbody>
+</table>
+<div class="mb-3">
+  <button type="button" id="button-qasimha-check" class="btn btn-light"><i class="fa-solid fa-rotate"></i> {{ button_check }}</button>
+  <button type="button" id="button-qasimha-fulfill" class="btn btn-primary"{% if fulfilled %} disabled{% endif %}><i class="fa-solid fa-truck"></i> {{ button_fulfill }}</button>
+</div>
+<fieldset>
+  <legend>{{ text_refund }}</legend>
+  <div class="form-text mb-2">{{ help_refund }}</div>
+  <div class="row mb-3">
+    <label for="input-qasimha-refund-amount" class="col-sm-2 col-form-label">{{ entry_refund_amount }}</label>
+    <div class="col-sm-10">
+      <input type="text" name="amount" value="" id="input-qasimha-refund-amount" class="form-control" placeholder="0.00"/>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label for="input-qasimha-refund-reason" class="col-sm-2 col-form-label">{{ entry_refund_reason }}</label>
+    <div class="col-sm-10">
+      <input type="text" name="reason" value="" id="input-qasimha-refund-reason" class="form-control" maxlength="500"/>
+    </div>
+  </div>
+  <div class="text-end">
+    <button type="button" id="button-qasimha-refund" class="btn btn-danger"><i class="fa-solid fa-rotate-left"></i> {{ button_refund }}</button>
+  </div>
+</fieldset>
+<script type="text/javascript"><!--
+(function () {
+    function call(button, url, data, done) {
+        $.ajax({
+            url: url,
+            type: 'post',
+            data: data,
+            dataType: 'json',
+            beforeSend: function () {
+                button.prop('disabled', true);
+            },
+            complete: function () {
+                button.prop('disabled', false);
+            },
+            success: function (json) {
+                $('#qasimha-order-alert').html('');
+
+                if (json['error']) {
+                    $('#qasimha-order-alert').html('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json['error'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                }
+
+                if (json['success']) {
+                    $('#qasimha-order-alert').html('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> ' + json['success'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                }
+
+                if (json['status']) {
+                    $('#qasimha-status').text(json['status']);
+                }
+
+                if (done) {
+                    done(json);
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                console.log(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+            }
+        });
+    }
+
+    $('#button-qasimha-check').on('click', function () {
+        call($(this), '{{ check }}', {});
+    });
+
+    $('#button-qasimha-fulfill').on('click', function () {
+        var button = $(this);
+
+        call(button, '{{ fulfill }}', {}, function (json) {
+            if (json['success']) {
+                $('#qasimha-fulfilled').text('{{ text_yes }}');
+                button.prop('disabled', true);
+            }
+        });
+    });
+
+    $('#button-qasimha-refund').on('click', function () {
+        call($(this), '{{ refund }}', {
+            amount: $('#input-qasimha-refund-amount').val(),
+            reason: $('#input-qasimha-refund-reason').val()
+        }, function (json) {
+            if (json['success']) {
+                $('#input-qasimha-refund-amount').val('');
+                $('#input-qasimha-refund-reason').val('');
+            }
+        });
+    });
+})();
+//--></script>

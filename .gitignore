@@ -1,0 +1,5 @@
+/upload/system/library/qasimha/vendor/
+/upload/system/library/qasimha/composer.lock
+/.phpunit.cache/
+/.phpcs-cache
+/dist/
