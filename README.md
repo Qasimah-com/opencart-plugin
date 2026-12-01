@@ -293,7 +293,7 @@ upload/system/library/qasimha/src/     framework-independent classes (tested):
     WebhookProcessor                   verify, de-duplicate, re-read, decide
     ReturnUrlBuilder                   the three return URLs and their parsing
     ClientFactory, Settings, Logger, WidgetSnippet
-upload/system/library/qasimha/vendor/  qasimha/php-sdk and its PSR interfaces (built, not committed)
+upload/system/library/qasimha/vendor/  qasimha/sdk and its PSR interfaces (built, not committed)
 tests/                                 PHPUnit 10
 ```
 
