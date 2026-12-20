@@ -6,7 +6,7 @@ namespace Qasimha\OpenCart;
 
 final class Version
 {
-    public const PLUGIN = '1.0.0';
+    public const PLUGIN = '0.1.0';
     public const WIDGET = '0.1.0';
 
     private function __construct()

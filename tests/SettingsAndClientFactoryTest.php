@@ -94,7 +94,7 @@ final class SettingsAndClientFactoryTest extends TestCase
         self::assertSame('ar', $client->config()->language);
         self::assertSame(ClientFactory::TIMEOUT_MS, $client->config()->timeoutMs);
         self::assertSame(ClientFactory::MAX_RETRIES, $client->config()->maxRetries);
-        self::assertStringEndsWith('opencart/4.0.2.3 qasimha-opencart/1.0.0', $client->config()->userAgent());
+        self::assertStringEndsWith('opencart/4.0.2.3 qasimha-opencart/0.1.0', $client->config()->userAgent());
         self::assertSame('sk_test_…1234', $client->maskedKey());
 
         $client->config()->log('info', 'hello', ['path' => '/x']);
