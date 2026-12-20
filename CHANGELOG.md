@@ -6,7 +6,7 @@ All notable changes to the Qasimha OpenCart extension are recorded here. The for
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-09-25
+## [0.1.0] - 2026-09-25
 
 ### Added
 
