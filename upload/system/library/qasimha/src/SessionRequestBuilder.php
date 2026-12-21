@@ -157,7 +157,6 @@ final class SessionRequestBuilder
             'currencyCode' => self::CURRENCY,
             'countryCode' => self::COUNTRY,
             'description' => sprintf('Order %d', $orderId),
-            'paymentType' => 'pay_by_instalments',
             'items' => $items,
             'consumer' => $consumer,
             'shippingAddress' => $address,

@@ -124,7 +124,7 @@ final class SessionRequestBuilderTest extends TestCase
         self::assertSame('SA', $request['shippingAddress']['countryCode']);
         self::assertSame(self::URLS, $request['merchantUrl']);
         self::assertSame('Order 1001', $request['description']);
-        self::assertSame('pay_by_instalments', $request['paymentType']);
+        self::assertArrayNotHasKey('paymentType', $request);
     }
 
     public function testPaymentAddressIsUsedWhenNothingShips(): void
