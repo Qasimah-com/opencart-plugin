@@ -61,6 +61,16 @@ The extension has two parts, and they go to two places:
 
 ### 1. Build the library
 
+The quickest way is the script, which also works in a clone of this repository on its own:
+
+```sh
+git clone https://dev.azure.com/SmartAppHolding/Qasimha/_git/sparkhorizon.qasimha.php-sdk ../sparkhorizon.qasimha.php-sdk
+sh bin/build-zip.sh
+```
+
+It takes the PHP SDK from the clone next to this one, or from the folder in `QASIMHA_PHP_SDK_DIR`,
+and writes both packages of steps 1 and 2 to `build/`. To build by hand instead:
+
 You need Composer 2 (or Docker). Run Composer in a complete copy of this repository: the library's
 `composer.json` takes the SDK from `sdks/php` at the repository root (a path repository) and
 copies it into `vendor/`.
