@@ -9,7 +9,7 @@ EXT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 # The PHP SDK bundled in the zip: QASIMHA_PHP_SDK_DIR, sdks/php of a full checkout, or a php-sdk clone next to this repository.
 SDK_DIR="${QASIMHA_PHP_SDK_DIR:-}"
 if [ -z "$SDK_DIR" ]; then
-    for d in "$EXT_DIR/../../sdks/php" "$EXT_DIR/../sparkhorizon.qasimha.php-sdk" "$EXT_DIR/../php-sdk"; do
+    for d in "$EXT_DIR/../../sdks/php" "$EXT_DIR/../php-sdk"; do
         if [ -f "$d/composer.json" ]; then SDK_DIR="$d"; break; fi
     done
 fi
